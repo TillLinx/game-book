@@ -45,6 +45,7 @@
 - `manifest.webmanifest`：name／short_name「Game book」、`display: standalone`、`theme_color`／`background_color` `#ffffff`、`start_url`／`scope` `./`；icons：`icon-192.png`、`icon-512.png`（any，墨底 `#1a1d21` 白标满铺）、`icon-maskable-512.png`（maskable，标缩 88% 保安全区）。
 - `apple-touch-icon.png` 180×180（墨底白标满铺）；`apple-mobile-web-app-capable` ＋ `mobile-web-app-capable` yes；`apple-mobile-web-app-status-bar-style` 用 `default`（不用 `black-translucent`，防 iOS 26 Liquid Glass 模糊带）；`apple-mobile-web-app-title` Game book。
 - `sw.js` network-first：在线永远取网络（不破坏「刷新即加载新游戏」），离线回落缓存；只拦同源 GET，只缓存 `res.ok` 响应。
+- 安全区（`viewport-fit=cover`，2026-12-29 三修，照 preddit 12-22 修法）：viewport 加 `viewport-fit=cover`；`.topbar` 用 `padding-top: env(safe-area-inset-top)`，页顶 4px 墨线改由 `.topbar::before` 实色块画（位于安全区之下）；`.wrap` 左右 padding 取 `max(24px／12px, env(safe-area-inset-left／right))`；页底留白 `calc(48px + env(safe-area-inset-bottom))`；`@media (display-mode: standalone) { html { min-height: calc(100% + env(safe-area-inset-top)); } }` 兼容旧图标（新安装 inset-top=0 空转）。
 
 ## 动效与状态（登记）
 
@@ -92,3 +93,9 @@
 - 用户 iPhone 截图指出两处：① 描述 justify 在窄列把字距拉大（英文词间、中文字间都出现大空隙，还改变了断行）→ `.desc` 改回左对齐，去掉 `text-align: justify`／`text-justify`／`text-wrap: pretty`；② 没有 PWA → 补 manifest、四张 PNG 图标（sharp 从品牌标生成）、apple meta、network-first `sw.js`，`app.js` 在 https/localhost 注册。
 - 验证：本地 390 截图描述恢复正常断行；manifest JSON 可解析、图标尺寸 192/512/512/180 正确；线上 manifest/sw.js/图标 200 且 SW 激活。
 - 未验：真机 iOS 添加到主屏后的 standalone 表现（需用户在 iPhone 上「添加到主屏幕」新加一次看）。
+
+## 验收记录（2026-12-29 三修：iOS 27 主屏顶部强制玻璃）
+
+- 用户 iPhone 为 iOS 27；主屏新加的图标顶部仍有毛玻璃。站点 CSS 无 blur；线上 head 已是 default + theme-color；Apple 论坛有「iOS 27 and the forced status bar blur in PWAs」帖（无回复）。
+- 对照 preddit 12-22 的修法（同一台手机验证过有效）：差别在 Game-book 缺 `viewport-fit=cover` 与 safe-area 处理 → 已补（见 PWA 节）。
+- 待验：用户在 iPhone 上删除旧图标、重新「添加到主屏幕」后确认顶部无玻璃带；本地 390/1440 截图回归（墨线、顶栏、底部留白不变）。

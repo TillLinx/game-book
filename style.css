@@ -35,15 +35,22 @@ a { color: inherit; }
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
 }
 
 /* ── 顶栏 ── */
 
 .topbar {
-  border-top: 4px solid var(--ink);
+  padding-top: env(safe-area-inset-top);
   border-bottom: 1px solid var(--line);
   background: var(--bg);
+}
+
+.topbar::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--ink);
 }
 
 .topbar-row {
@@ -183,7 +190,7 @@ a { color: inherit; }
 
 /* ── 瀑布流卡片 ── */
 
-.grid { position: relative; margin: 8px 0 48px; }
+.grid { position: relative; margin: 8px 0 calc(48px + env(safe-area-inset-bottom)); }
 .grid[hidden] { display: none; }
 
 .card { position: absolute; top: 0; left: 0; margin: 0; }
@@ -340,7 +347,7 @@ a { color: inherit; }
 
 @media (max-width: 759px) {
   :root { --pill-dur: .36s; --pill-delay: .12s; }
-  .wrap { padding: 0 12px; }
+  .wrap { padding: 0 max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); }
   .topbar-row { flex-wrap: wrap; height: auto; gap: 8px; padding: 12px 0; }
   .brand { flex: 1; }
   .brand-mark { width: 24px; height: 24px; }
@@ -350,6 +357,12 @@ a { color: inherit; }
   .tabs-nav { padding-top: 8px; }
   .cover-text { padding: 12px; }
   .cover-text-name { font-size: 18px; }
+}
+
+/* 旧安装兼容：black-translucent 时代添加的主屏图标底部缺一截白条；
+   新安装（status-bar-style=default）safe-area-inset-top 为 0，此规则空转。 */
+@media (display-mode: standalone) {
+  html { min-height: calc(100% + env(safe-area-inset-top)); }
 }
 
 /* ── 减少动态 ── */
