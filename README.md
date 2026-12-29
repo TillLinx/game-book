@@ -34,12 +34,11 @@
 
 不想让某条自动进来的留着：从 `games.js` 删掉、删 `covers/<id>.jpg`，再把它的 HN id 或归一化 url 写进 `scripts/rejected.json`。
 
-## 部署（GitHub + Vercel）
+## 部署（2026-12-29 已完成）
 
-1. 建 GitHub 仓库并推上 `main`。
-2. 仓库 Settings → Actions → General → Workflow permissions 选 **Read and write permissions**（否则定时任务提交不上去）。
-3. Vercel 里 Import 这个 GitHub 仓库（无需构建），之后每次定时任务提交都会自动重新部署。
-4. 定时任务在 Actions 页可手动 `Run workflow` 测一次。
+- 仓库：https://github.com/TillLinx/game-book （Actions 权限 Read and write）。
+- 线上：https://game-book-pied.vercel.app —— Vercel 项目 `game-book`，已连接 GitHub 仓库，`main` 有新提交即自动重部署。
+- 定时任务在 Actions 页可手动 `Run workflow` 测一次。
 - 注意：仓库连续 60 天没有任何提交时，GitHub 会自动暂停 scheduled workflow，点一下重新启用即可。
 - 不想用自动收录：删掉 `.github/workflows/update-games.yml` 即可；页面不受影响。
 
