@@ -363,6 +363,9 @@ a { color: inherit; }
    新安装（status-bar-style=default）safe-area-inset-top 为 0，此规则空转。 */
 @media (display-mode: standalone) {
   html { min-height: calc(100% + env(safe-area-inset-top)); }
+  /* iOS 27 顶部 scroll-edge 模糊带会糊掉紧贴状态栏的 4px 墨线（白底上成灰带）；
+     给墨线上方让出 20px 白区，让模糊带只采到白色。 */
+  .topbar { padding-top: calc(env(safe-area-inset-top) + 20px); }
 }
 
 /* ── 减少动态 ── */

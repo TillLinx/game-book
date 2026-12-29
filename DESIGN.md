@@ -46,6 +46,7 @@
 - `apple-touch-icon.png` 180×180（墨底白标满铺）；`apple-mobile-web-app-capable` ＋ `mobile-web-app-capable` yes；`apple-mobile-web-app-status-bar-style` 用 `default`（不用 `black-translucent`，防 iOS 26 Liquid Glass 模糊带）；`apple-mobile-web-app-title` Game book。
 - `sw.js` network-first：在线永远取网络（不破坏「刷新即加载新游戏」），离线回落缓存；只拦同源 GET，只缓存 `res.ok` 响应。
 - 安全区（`viewport-fit=cover`，2026-12-29 三修，照 preddit 12-22 修法）：viewport 加 `viewport-fit=cover`；`.topbar` 用 `padding-top: env(safe-area-inset-top)`，页顶 4px 墨线改由 `.topbar::before` 实色块画（位于安全区之下）；`.wrap` 左右 padding 取 `max(24px／12px, env(safe-area-inset-left／right))`；页底留白 `calc(48px + env(safe-area-inset-bottom))`；`@media (display-mode: standalone) { html { min-height: calc(100% + env(safe-area-inset-top)); } }` 兼容旧图标（新安装 inset-top=0 空转）。
+- iOS 27 顶部模糊带（2026-12-29 四修）：iOS 27 主屏对紧贴状态栏的内容叠 scroll-edge 模糊；白底页面上紧贴状态栏的 4px 墨线被糊成灰带（preddit 深底看不出来）。修：`@media (display-mode: standalone)` 下 `.topbar { padding-top: calc(env(safe-area-inset-top) + 20px) }`——墨线上方让 20px 白区，模糊只采到白色。
 
 ## 动效与状态（登记）
 
@@ -98,4 +99,4 @@
 
 - 用户 iPhone 为 iOS 27；主屏新加的图标顶部仍有毛玻璃。站点 CSS 无 blur；线上 head 已是 default + theme-color；Apple 论坛有「iOS 27 and the forced status bar blur in PWAs」帖（无回复）。
 - 对照 preddit 12-22 的修法（同一台手机验证过有效）：差别在 Game-book 缺 `viewport-fit=cover` 与 safe-area 处理 → 已补（见 PWA 节）。
-- 待验：用户在 iPhone 上删除旧图标、重新「添加到主屏幕」后确认顶部无玻璃带；本地 390/1440 截图回归（墨线、顶栏、底部留白不变）。
+- 用户 23:53 截图放大核实：模糊带是 iOS 27 顶部 scroll-edge 模糊糊掉紧贴状态栏的 4px 墨线（白底成灰带；preddit 深底所以看不见）→ 四修：standalone 下墨线上方加 20px 白区（`.topbar` padding-top `env + 20px`）。待用户重开 PWA 确认（CSS 变了，不用重加图标）。
