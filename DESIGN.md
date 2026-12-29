@@ -26,7 +26,7 @@
 
 - 字号六档：22（wordmark、文字封面名）、18（手机文字封面名）、15（卡片标题、空状态句）、13（描述、胶囊、按钮、搜索框）、12（作者、分数）、11（头像字母、文字封面分类与说明）。
 - 行高：标题 1.3；正文 1.6；元信息 1.5。
-- 断行与齐行：卡片标题与文字封面名用 `text-wrap: balance`，描述加 `text-wrap: pretty` 并两端对齐（`text-align: justify` + `text-justify: inter-ideograph`；28 条 blurb 27 条含中文）。
+- 断行与齐行：卡片标题与文字封面名用 `text-wrap: balance`；描述左对齐（卡片窄列 justify 会把字距拉大，2026-12-29 用户截图纠正：不用 justify、不用 text-wrap: pretty）。
 - 字距：wordmark -0.02em；文字封面名 -0.01em；11–12px 小标签 0.02em。
 - 间距：4/8/12/16/24/32/48/72 px；顶栏高 60px；瀑布流列距 16（手机 12）；整页底部留白 48。
 - 圆角：封面 6px；胶囊 6px；搜索/按钮 6px；头像 50%（16px 圆）。
@@ -39,6 +39,12 @@
 - 封面 640×400 显示在 4:3 容器里（object-fit: cover，左右各裁约 8%）。
 - 缺图兜底：`.cover-text`（分类 11 + 游戏名 22/18 + 说明 11）常驻封面层下方，`<img>` 绝对定位叠在上面，`error` 时移除 `<img>`；说明「自动收录 · 暂无截图」/「暂无截图」。图片 `load` 成功后 `.cover-text` 设 `aria-hidden="true"`（防读屏重复名字与误报「暂无截图」）；error 时保持可读。
 - 响应式：≥760 顶栏 sticky；<760 顶栏折两行（品牌＋随机 / 搜索整行）。
+
+## PWA（2026-12-29）
+
+- `manifest.webmanifest`：name／short_name「Game book」、`display: standalone`、`theme_color`／`background_color` `#ffffff`、`start_url`／`scope` `./`；icons：`icon-192.png`、`icon-512.png`（any，墨底 `#1a1d21` 白标满铺）、`icon-maskable-512.png`（maskable，标缩 88% 保安全区）。
+- `apple-touch-icon.png` 180×180（墨底白标满铺）；`apple-mobile-web-app-capable` ＋ `mobile-web-app-capable` yes；`apple-mobile-web-app-status-bar-style` 用 `default`（不用 `black-translucent`，防 iOS 26 Liquid Glass 模糊带）；`apple-mobile-web-app-title` Game book。
+- `sw.js` network-first：在线永远取网络（不破坏「刷新即加载新游戏」），离线回落缓存；只拦同源 GET，只缓存 `res.ok` 响应。
 
 ## 动效与状态（登记）
 
@@ -80,3 +86,9 @@
 - 顾问复核后修 4 处：胶囊片由 width:1px＋scaleX 改为 `width: var(--pw)` 过渡（scaleX 会把 6px 圆角拉成直角）；brand 链接去 `aria-label`（h1 文字已是链接名）；描述补两端对齐（blurb 实测 27/28 含中文，原「多为英文」不成立）；img 首屏已 settled 时补 `else if (img.complete) img.remove()` 失败兜底。
 - 390：无横向滚动（scrollWidth = clientWidth）；`--pill-dur` .36s；1440/390 截图核对层级与留白。
 - 未验：真机触摸、Safari/Firefox。
+
+## 验收记录（2026-12-29 二轮：iPhone 反馈修正 + PWA）
+
+- 用户 iPhone 截图指出两处：① 描述 justify 在窄列把字距拉大（英文词间、中文字间都出现大空隙，还改变了断行）→ `.desc` 改回左对齐，去掉 `text-align: justify`／`text-justify`／`text-wrap: pretty`；② 没有 PWA → 补 manifest、四张 PNG 图标（sharp 从品牌标生成）、apple meta、network-first `sw.js`，`app.js` 在 https/localhost 注册。
+- 验证：本地 390 截图描述恢复正常断行；manifest JSON 可解析、图标尺寸 192/512/512/180 正确；线上 manifest/sw.js/图标 200 且 SW 激活。
+- 未验：真机 iOS 添加到主屏后的 standalone 表现（需用户在 iPhone 上「添加到主屏幕」新加一次看）。

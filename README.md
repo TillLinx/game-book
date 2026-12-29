@@ -12,6 +12,7 @@
 - `index.html` / `style.css` / `app.js` — 页面
 - `games.js` — 数据，`GAMES` 数组，按数组顺序展示；自动收录的条目带 `auto: true`
 - `covers/<id>.jpg` — 封面，640×400 JPEG（16:10）
+- `manifest.webmanifest` / `icon-192.png` / `icon-512.png` / `icon-maskable-512.png` / `apple-touch-icon.png` / `sw.js` — PWA：可加到主屏（standalone）、network-first 离线兜底
 - `scripts/fetch_games.mjs` — 自动收录脚本
 - `scripts/rejected.json` — 人工剔除清单（`hn` id 或归一化 url），防止被自动回加
 - `.github/workflows/update-games.yml` — 每日定时任务

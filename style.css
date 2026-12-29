@@ -261,9 +261,6 @@ a { color: inherit; }
   font-size: 13px;
   line-height: 1.6;
   color: var(--ink2);
-  text-align: justify;
-  text-justify: inter-ideograph;
-  text-wrap: pretty;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;

@@ -1,0 +1,16 @@
+{
+  "name": "Game book",
+  "short_name": "Game book",
+  "description": "从 Hacker News「Show HN」里挑出来的网页小游戏。卡片墙浏览，点开即玩，玩的是作者自己的原版页面。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
