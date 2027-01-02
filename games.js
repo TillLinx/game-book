@@ -3,6 +3,19 @@
 
 const GAMES = [
   {
+    "id": "hn-51146566",
+    "name": "Watch a CPU run code out of order, one cycle at a time",
+    "blurb": "Step through a simulated out-of-order CPU a cycle at a time, in 3D. See the caches fill up, the branch predictor get it…",
+    "cat": "编程",
+    "url": "https://ooopsie.dev/",
+    "hn": 51146566,
+    "points": 224,
+    "comments": 101,
+    "date": "2027-01-01",
+    "author": "mattgodbolt",
+    "auto": true
+  },
+  {
     "id": "hn-50682432",
     "name": "Venndetta",
     "blurb": "Drag and resize the circles until they match reality. Daily Venn diagram puzzles about surprising real-world overlaps.",
